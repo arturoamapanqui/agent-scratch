@@ -242,12 +242,12 @@ El monitoreo en Application Insights (appi-team-05) mediante operation_Id confir
 
 ## Sesión 11 — Evaluación de conversaciones
 
-Equipo: `team-NN`. Dominio: _(paso 8: `DOMAIN` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
+Equipo: `team-05`. Dominio: _(paso 8: `support` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
 
 | Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
 |---|---|---|---|---|---|
 | Tu rama (paso 8) | _(paso 8: pasan completas)_ | _(paso 8: turnos que pasan)_ | _(paso 8: turnos juzgados / en disputa)_ | _(paso 8: acuerdo de los jueces)_ | _(paso 8: tokens)_ |
-| Tu conversación, `<dominio>-AIE<CÓDIGO>` (paso 9) | _(paso 9: pasan completas)_ | _(paso 9: turnos que pasan)_ | _(paso 9: turnos juzgados / en disputa)_ | _(paso 9: acuerdo de los jueces)_ | _(paso 9: tokens)_ |
+| Tu conversación, `support-AIE01AA` (paso 9) | _(paso 9: pasan completas)_ | _(paso 9: turnos que pasan)_ | _(paso 9: turnos juzgados / en disputa)_ | _(paso 9: acuerdo de los jueces)_ | _(paso 9: tokens)_ |
 | Reporte del equipo (paso 11) | _(paso 11.2, del capitán: pasan completas)_ | _(paso 11.2, del capitán: turnos que pasan)_ | _(paso 11.2, del capitán: turnos juzgados / en disputa)_ | _(paso 11.2, del capitán: acuerdo de los jueces)_ | _(paso 11.2, del capitán: tokens)_ |
 
 ### Cada conversación
