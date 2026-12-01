@@ -239,3 +239,44 @@ Sobre el agente, por el momento no hace falta aplicar optimizaciones inmediatas.
 ### Conclusión
 
 El monitoreo en Application Insights (appi-team-05) mediante operation_Id confirma que el agente es funcionalmente estable y opera sin fallos en el entorno de productivo de Azure.
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-NN`. Dominio: _(paso 8: `DOMAIN` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+|---|---|---|---|---|---|
+| Tu rama (paso 8) | _(paso 8: pasan completas)_ | _(paso 8: turnos que pasan)_ | _(paso 8: turnos juzgados / en disputa)_ | _(paso 8: acuerdo de los jueces)_ | _(paso 8: tokens)_ |
+| Tu conversación, `<dominio>-AIE<CÓDIGO>` (paso 9) | _(paso 9: pasan completas)_ | _(paso 9: turnos que pasan)_ | _(paso 9: turnos juzgados / en disputa)_ | _(paso 9: acuerdo de los jueces)_ | _(paso 9: tokens)_ |
+| Reporte del equipo (paso 11) | _(paso 11.2, del capitán: pasan completas)_ | _(paso 11.2, del capitán: turnos que pasan)_ | _(paso 11.2, del capitán: turnos juzgados / en disputa)_ | _(paso 11.2, del capitán: acuerdo de los jueces)_ | _(paso 11.2, del capitán: tokens)_ |
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
+|---|---|---|---|---|---|
+| `<dominio>-c01` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c02` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c03` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c04` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c05` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c06` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c07` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c08` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c09` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c10` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-AIE<CÓDIGO>` | _(paso 9: filas `pasa` / turnos)_ | _(paso 9: turnos con `disputa`)_ | _(paso 9: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+
+### Lo que dijo el pipeline
+
+| Momento | Salida de `uv run eval --check` |
+|---|---|
+| Antes de subir el reporte (paso 11) | _(paso 11.2: línea de `uv run eval --check`)_ |
+| Job `evaluate` del PR a `main` (paso 11) | _(paso 11.3: última línea del job `evaluate`)_ |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+_(paso 10: qué cambiaste, en el agente o en un caso, y por qué)_
+
+### Conclusión
+
+_(tu lectura de las tablas de arriba: qué aprendiste del agente y de la prueba)_
