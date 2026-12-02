@@ -242,41 +242,41 @@ El monitoreo en Application Insights (appi-team-05) mediante operation_Id confir
 
 ## Sesión 11 — Evaluación de conversaciones
 
-Equipo: `team-05`. Dominio: _(paso 8: `support` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
+Equipo: `team-05`. Dominio: `support`. Juez: panel (decision-1 y G-Eval).
 
-| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
-|---|---|---|---|---|---|
-| Tu rama (paso 8) | _(paso 8: pasan completas)_ | _(paso 8: turnos que pasan)_ | _(paso 8: turnos juzgados / en disputa)_ | _(paso 8: acuerdo de los jueces)_ | _(paso 8: tokens)_ |
-| Tu conversación, `support-AIE01AA` (paso 9) | _(paso 9: pasan completas)_ | _(paso 9: turnos que pasan)_ | _(paso 9: turnos juzgados / en disputa)_ | _(paso 9: acuerdo de los jueces)_ | _(paso 9: tokens)_ |
-| Reporte del equipo (paso 11) | _(paso 11.2, del capitán: pasan completas)_ | _(paso 11.2, del capitán: turnos que pasan)_ | _(paso 11.2, del capitán: turnos juzgados / en disputa)_ | _(paso 11.2, del capitán: acuerdo de los jueces)_ | _(paso 11.2, del capitán: tokens)_ |
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| Tu rama | 8 (80%) | 92% de 25 (23/25) | 17 / 0 | 100% | 44657 / 22446 | 
+| Tu conversación, `support-AIE01AA` | 1 (100%) | 100% de 2 (2/2) | 2 / 0 | 100% | 5276 / 1673 | 
+| Reporte del equipo (paso 11) | 9 de 11 (81.8%) | 92.6% de 27 (25/27) | 20 / 1 | 95% | 85851 / 25181 | 
 
 ### Cada conversación
 
-| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
-|---|---|---|---|---|---|
-| `<dominio>-c01` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c02` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c03` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c04` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c05` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c06` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c07` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c08` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c09` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-c10` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
-| `<dominio>-AIE<CÓDIGO>` | _(paso 9: filas `pasa` / turnos)_ | _(paso 9: turnos con `disputa`)_ | _(paso 9: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| `support-c01` | 1 / 2 | 0 | Turno 2 | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c02` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c03` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c04` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c05` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c06` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c07` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c08` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c09` | 1 / 2 | 0 | Turno 1 | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c10` | 4 / 4 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-AIE01AA` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-225343.json` | 
 
 ### Lo que dijo el pipeline
 
-| Momento | Salida de `uv run eval --check` |
-|---|---|
-| Antes de subir el reporte (paso 11) | _(paso 11.2: línea de `uv run eval --check`)_ |
-| Job `evaluate` del PR a `main` (paso 11) | _(paso 11.3: última línea del job `evaluate`)_ |
+| Momento | Salida de `uv run eval --check` | 
+| ----- | ----- | 
+| Antes de subir el reporte (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) | 
+| Job `evaluate` del PR a `main` (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) | 
 
 ### ¿Cambiaste el agente o la prueba? ¿Por qué?
 
-_(paso 10: qué cambiaste, en el agente o en un caso, y por qué)_
+Se cambió la prueba. Al revisar los detalles se encontró información que necesitaba ser arreglada en los casos para que estuviera bien alineada con los documentos y así el juez pudiera evaluar y pasar la prueba correctamente.
 
 ### Conclusión
 
-_(tu lectura de las tablas de arriba: qué aprendiste del agente y de la prueba)_
+Al ver los resultados se nota que el agente responde bastante bien y es muy consistente con la base de conocimiento, logrando pasar el umbral del 82% sin problemas. También queda claro que tener las pruebas bien escritas y con los datos exactos son relevantes, dado que a veces el agente contesta lo correcto pero el juez lo marca mal si el caso de prueba tiene algún dato impreciso.
