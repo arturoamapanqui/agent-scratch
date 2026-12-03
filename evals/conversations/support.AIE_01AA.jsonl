@@ -1,0 +1,1 @@
+{"id": "support-AIE01AA", "turns": [{"message": "¿La agencia atiende a las 15:30?", "expected_intent": "product_question", "expected_sources": ["branches-faq.md", "channels-and-hours.html"], "key_facts": ["9:00 a 18:00"]}, {"message": "¿La agencia atiende los jueves?", "expected_intent": "product_question"}]}

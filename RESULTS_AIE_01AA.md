@@ -208,3 +208,75 @@ N/A
 ### Conclusión
 
 Tras completar el despliegue del agente en Azure, se llevaron a cabo las pruebas de validación correspondientes. Para ello, se utilizó un cliente desarrollado en Python desde un entorno local, lo que permitió verificar la correcta conectividad y el intercambio de peticiones y respuestas con el servicio alojado en Azure.
+
+## Sesión 10 — Trazas por turno y dashboard
+
+Equipo: `team-05`. App Insights: `appi-team-05`. Los cuatro casos contra el agente desplegado (paso 8).
+
+| Caso | `operation_Id` | Latencia (ms) | Tokens de entrada | Tokens de salida | Tools | Error | Observaciones |
+|---|---|---|---|---|---|---|---|
+| Saludo | 4a495ebb-cd1e-4193-9457-e668fa872a59 | 3556 | 1260 | 249 | NA | NA | NA |
+| Consulta con retrieval | 257e948d-5e6c-4358-b282-6d6136534019 | 6439 | 1475 | 581 | NA | NA | NA |
+| Llamada a tool | 0fa5e8e6-f0a1-425e-9600-39f3b66342bd | 6231 | 2754 | 424 | find_branches(district=Miraflores) | NA | NA |
+| Error controlado | NA | NA | NA | NA | NA | NA | NA |
+
+En **Observaciones**, una línea: lo que llamó la atención de la traza (qué se llevó el tiempo, la dependencia que falló, si el
+error permite ubicar el turno). En **Tools**, `—` si el turno no llamó ninguna.
+
+### Lo que dice el workbook
+
+| Panel | Lo que viste |
+|---|---|
+| Latencia p95 por intención | product_question |
+| Tokens por turno | 13.6m |
+| Dónde se va el tiempo de un turno | 38178ms |
+| Tools con error | 0 |
+
+### ¿Qué optimizarías primero y por qué?
+
+Sobre el agente, por el momento no hace falta aplicar optimizaciones inmediatas. En cuanto a Application Insights, la idea sería sumar más dashboards para aprovechar mejor toda la telemetría que genera el agente desplegado en Azure.
+
+### Conclusión
+
+El monitoreo en Application Insights (appi-team-05) mediante operation_Id confirma que el agente es funcionalmente estable y opera sin fallos en el entorno de productivo de Azure.
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-05`. Dominio: `support`. Juez: panel (decision-1 y G-Eval).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| Tu rama | 8 (80%) | 92% de 25 (23/25) | 17 / 0 | 100% | 44657 / 22446 | 
+| Tu conversación, `support-AIE01AA` | 1 (100%) | 100% de 2 (2/2) | 2 / 0 | 100% | 5276 / 1673 | 
+| Reporte del equipo (paso 11) | 9 de 11 (81.8%) | 92.6% de 27 (25/27) | 20 / 1 | 95% | 85851 / 25181 | 
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| `support-c01` | 1 / 2 | 0 | Turno 2 | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c02` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c03` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c04` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c05` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c06` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c07` | 3 / 3 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c08` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c09` | 1 / 2 | 0 | Turno 1 | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-c10` | 4 / 4 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-111005.json` | 
+| `support-AIE01AA` | 2 / 2 | 0 | Ninguno | Estable | `data/eval/support-conversations-20261201-225343.json` | 
+
+### Lo que dijo el pipeline
+
+| Momento | Salida de `uv run eval --check` | 
+| ----- | ----- | 
+| Antes de subir el reporte (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) | 
+| Job `evaluate` del PR a `main` (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) | 
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Se cambió la prueba. Al revisar los detalles se encontró información que necesitaba ser arreglada en los casos para que estuviera bien alineada con los documentos y así el juez pudiera evaluar y pasar la prueba correctamente.
+
+### Conclusión
+
+Al ver los resultados se nota que el agente responde bastante bien y es muy consistente con la base de conocimiento, logrando pasar el umbral del 82% sin problemas. También queda claro que tener las pruebas bien escritas y con los datos exactos son relevantes, dado que a veces el agente contesta lo correcto pero el juez lo marca mal si el caso de prueba tiene algún dato impreciso.
