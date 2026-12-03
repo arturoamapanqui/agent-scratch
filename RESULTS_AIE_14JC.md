@@ -628,3 +628,44 @@ Evaluaria los LLms que se estan usando en los agentes para optimizar en modelos 
 La integración de Application Insights permitió comprender el comportamiento del agente desplegado mediante el seguimiento de trazas, latencias, consumo de tokens y ejecución de herramientas.
 
 A partir del workbook, se identificó que Foundry Chat concentra la mayor parte del tiempo de procesamiento, convirtiéndose en el principal punto de optimización.
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-05`. Dominio: `support`. Juez: panel (decision-1 y G-Eval).
+
+| Corrida                            | Conversaciones que pasan | Turnos que pasan    | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+| ---------------------------------- | ------------------------ | ------------------- | ---------------------------- | --------------------- | ------------------------- |
+| Tu rama                            | 8 (80%)                  | 92% de 25 (23/25)   | 17 / 0                       | 100%                  | 47124 / 22709             |
+| Tu conversación, `support-AIE14JC` | 1 (100%)                 | 100% de 2 (2/2)     | 2 / 0                        | 100%                  | 4256 / 1471               |
+| Reporte del equipo (paso 11)       | 9 de 11 (81.8%)          | 92.6% de 27 (25/27) | 20 / 1                       | 95%                   | 85851 / 25181             |
+
+### Cada conversación
+
+| Conversación      | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia                                             |
+| ----------------- | ---------------- | ---------- | --------------- | ---------------------------------- | ----------------------------------------------------- |
+| `support-c01`     | 1 / 2            | 0          | Turno 2         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c02`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c03`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c04`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c05`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c06`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c07`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c08`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c09`     | 1 / 2            | 0          | Turno 1         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c10`     | 4 / 4            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-AIE01AA` | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-20519.json` |
+
+### Lo que dijo el pipeline
+
+| Momento                                  | Salida de `uv run eval --check`                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| Antes de subir el reporte (paso 11)      | ok: el reporte de support corresponde al código y pasa el umbral (82%) |
+| Job `evaluate` del PR a `main` (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Se ajustó la prueba, no el agente. Al revisar el detalle de los resultados se detectaron datos en algunos casos que no coincidían del todo con los documentos de la base de conocimiento.
+
+### Conclusión
+
+En mi rama el agente aprobó 8 de 10 conversaciones (80%) y 23 de 25 turnos (92%), con acuerdo total entre los jueces y ningún turno en disputa. Los dos fallos (`support-c01`, turno 2, y `support-c09`, turno 1) son estables: se repiten en cada corrida, así que apuntan a un problema real [del agente / del caso de prueba] y no a variación del juez. Mi conversación `support-AIE14JC` pasó sus dos turnos.
