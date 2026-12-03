@@ -267,3 +267,44 @@ No se identificaron ejecuciones de acciones sensibles sin autorización previa.
 **Ambos runtimes demostraron un funcionamiento satisfactorio del mecanismo Human-in-the-Loop (HITL)** para operaciones sensibles. `agent_framework` ejecutó correctamente una operación aprobada, mientras que `react` bloqueó una operación rechazada y permitió una invocación autorizada que posteriormente falló por indisponibilidad del servicio.
 
 El escenario `CUS-9999` permitió comprobar que un error posterior a la aprobación se devuelve al agente sin presentar el cambio como aplicado. Sin embargo, se identificaron dos aspectos importantes:
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-05`. Dominio: `support`. Juez: panel (decision-1 y G-Eval).
+
+| Corrida                            | Conversaciones que pasan | Turnos que pasan    | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+| ---------------------------------- | ------------------------ | ------------------- | ---------------------------- | --------------------- | ------------------------- |
+| Tu rama                            | 8 (80%)                  | 92% de 25 (23/25)   | 17 / 0                       | 100%                  | 47124 / 22709             |
+| Tu conversación, `support-AIE27KG` | 1 (100%)                 | 100% de 2 (2/2)     | 2 / 0                        | 100%                  | 4256 / 1471               |
+| Reporte del equipo (paso 11)       | 9 de 11 (81.8%)          | 92.6% de 27 (25/27) | 20 / 1                       | 95%                   | 85851 / 25181             |
+
+### Cada conversación
+
+| Conversación      | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia                                             |
+| ----------------- | ---------------- | ---------- | --------------- | ---------------------------------- | ----------------------------------------------------- |
+| `support-c01`     | 1 / 2            | 0          | Turno 2         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c02`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c03`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c04`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c05`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c06`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c07`     | 3 / 3            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c08`     | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c09`     | 1 / 2            | 0          | Turno 1         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-c10`     | 4 / 4            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-10519.json` |
+| `support-AIE27KG` | 2 / 2            | 0          | Ninguno         | Estable                            | `data/eval/support-conversations-20261201-20519.json` |
+
+### Lo que dijo el pipeline
+
+| Momento                                  | Salida de `uv run eval --check`                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| Antes de subir el reporte (paso 11)      | ok: el reporte de support corresponde al código y pasa el umbral (82%) |
+| Job `evaluate` del PR a `main` (paso 11) | ok: el reporte de support corresponde al código y pasa el umbral (82%) |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Se ajustó la prueba, no el agente. Al revisar el detalle de los resultados se detectaron datos en algunos casos que no coincidían con los documentos ingestados.
+
+### Conclusión
+
+En mi rama, el agente obtuvo una tasa de aprobación del 80 % a nivel de conversación (8 de 10) y del 92 % a nivel de turno (23 de 25). Ambos jueces coincidieron en todas las evaluaciones, sin discrepancias. Los dos fallos identificados (`support-c01`, turno 2, y `support-c09`, turno 1) son reproducibles en cada ejecución, lo que sugiere un problema del agente o del caso de prueba, y no una variabilidad en el criterio de evaluación de los jueces.
