@@ -414,8 +414,8 @@ Equipo: `team-05`. Dominio: `support`. Guardrails: decision-1 en la entrada y en
 
 | Momento | Salida de `uv run eval --check` |
 |---|---|
-| Antes de subir el reporte (paso 11) | _(pendiente: paso 11.2, línea de `uv run eval --check` del capitán)_ |
-| Job `evaluate` del PR a `main` (paso 11) | _(pendiente: paso 11.3, última línea del job `evaluate` en el PR `equipo-05` → `main`)_ |
+| Antes de subir el reporte (paso 11) | `ok: el reporte de support corresponde al código y pasa el umbral (81%)` |
+| Job `evaluate` del PR a `main` (paso 11) | `ok: el reporte de support corresponde al código y pasa el umbral (81%)` |
 
 ### ¿Cambiaste el umbral, el agente o la prueba? ¿Por qué?
 
